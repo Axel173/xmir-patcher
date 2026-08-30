@@ -40,7 +40,10 @@ def menu1_process(id):
   if id == 2: return "connect.py"
   if id == 3: return "read_info.py"
   if id == 4: return "create_backup.py"
-  if id == 5: return "install_lang.py"
+  # "full" is required here: without it only the .lmo catalogue is installed and
+  # the strings hardcoded in the templates (menus, home page, Wi-Fi and WAN
+  # settings) stay Chinese, because lang_patch_www.sh is never generated.
+  if id == 5: return [ "install_lang.py", "full" ]
   if id == 6: return "install_ssh.py"
   if id == 7: return "install_fw.py"
   if id == 8: return "__menu2"
